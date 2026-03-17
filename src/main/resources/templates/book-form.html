@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>ADD-EDIT BOOK FORM</title>
+</head>
+<body>
+<h2>Book Form</h2>
+
+<form th:action="@{/save}" th:object="${book}" method="post">
+    <input type="hidden" th:field="*{id}" />
+
+    <label>Title:</label>
+    <input type="text" th:field="*{title}" /><br />
+
+    <label>Author:</label>
+    <input type="text" th:field="*{author}" /><br />
+
+    <label>Price:</label>
+    <input type="text" th:field="*{price}" /><br />
+
+    <label>Year:</label>
+    <input type="text" th:field="*{publishedYear}" /><br />
+
+    <label>Category:</label>
+    <select name="categoryId">
+        <option th:each="c : ${categories}"
+                th:value="${c.id}"
+                th:text="${c.name}"
+                th:selected="${book.category != null and book.category.id == c.id}">
+        </option>
+    </select> <br>
+
+    <button type="submit">SAVE</button>
+</form>
+</body>
+</html>
